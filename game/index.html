@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANISH! — One Letter Disappears, the Meaning Flips</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage">
+  <!-- MENU -->
+  <section id="screen-menu" class="screen">
+    <div class="logo">VANISH<span class="logo-bang">!</span></div>
+    <p class="tagline">One letter disappears — the meaning flips!</p>
+    <div class="menu-example" aria-hidden="true">
+      <span class="mini-tile">F</span><span class="mini-tile mini-gone">R</span><span class="mini-tile">I</span><span class="mini-tile">E</span><span class="mini-tile">N</span><span class="mini-tile">D</span>
+      <span class="menu-arrow">→</span>
+      <span class="mini-tile mini-after">F</span><span class="mini-tile mini-after">I</span><span class="mini-tile mini-after">E</span><span class="mini-tile mini-after">N</span><span class="mini-tile mini-after">D</span>
+    </div>
+    <p class="menu-sub">FRIEND loses its R… and becomes a FIEND. 12 rounds. How many meanings can you flip?</p>
+    <div class="menu-buttons">
+      <button id="btn-play" class="btn btn-big" type="button">▶ PLAY</button>
+      <button id="btn-howto" class="btn btn-big btn-alt" type="button">HOW TO PLAY</button>
+    </div>
+  </section>
+
+  <!-- HOW TO PLAY -->
+  <section id="screen-howto" class="screen">
+    <h1 class="howto-title">HOW TO PLAY</h1>
+    <div class="howto-rules">
+      <p><strong>1. READ THE TARGET.</strong> Each round shows a big word and a target meaning — for example, PLANET must become something that flies.</p>
+      <p><strong>2. VANISH A LETTER.</strong> Click a letter tile (or press its number key) and that letter disappears. PLANET − T = PLANE!</p>
+      <p><strong>3. MATCH THE MEANING.</strong> Right letter: the scene flips, points fly, your streak grows. Wrong letter: instant feedback tells you why — even when you accidentally spell a different real word.</p>
+      <p><strong>4. BEAT THE CLOCK.</strong> 45 seconds per round. Faster solves earn more. Hints cost 25 points. Later rounds vanish TWO letters!</p>
+    </div>
+    <div class="howto-controls">
+      <span><b>CLICK</b> a tile</span><span><b>1–6</b> number keys</span><span><b>H</b> hint</span><span><b>ENTER</b> next round</span>
+    </div>
+    <div class="menu-buttons">
+      <button id="btn-howto-play" class="btn btn-big" type="button">▶ PLAY</button>
+      <button id="btn-howto-back" class="btn btn-big btn-alt" type="button">BACK</button>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen">
+    <header class="hud">
+      <div class="hud-logo">VANISH!</div>
+      <div class="hud-stat"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-stat"><span id="hud-streak" class="hud-streak">STREAK —</span></div>
+      <div class="hud-stat"><span id="hud-solved" class="hud-round">SOLVED 0</span></div>
+      <div class="hud-stat"><span id="hud-round" class="hud-round">ROUND 1 / 12</span></div>
+    </header>
+    <div class="time-track"><div id="time-bar"></div></div>
+    <div class="target-row">
+      <span id="vanish-count" class="vanish-count">VANISH 1 LETTER</span>
+      <span class="target-label">TARGET:</span>
+      <span id="target-clue">Make it fly</span>
+    </div>
+    <div class="scenes">
+      <figure class="scene-card">
+        <div id="scene-before" class="scene-art"></div>
+        <figcaption id="scene-before-word" class="scene-word">PLANET</figcaption>
+      </figure>
+      <div class="scene-arrow" aria-hidden="true">→</div>
+      <figure class="scene-card">
+        <div id="scene-after" class="scene-art"><div class="scene-mystery">?</div></div>
+        <figcaption id="scene-after-word" class="scene-word">???</figcaption>
+      </figure>
+    </div>
+    <div id="tiles" class="tiles" role="group" aria-label="Letter tiles"></div>
+    <div id="preview-line" class="preview-line">PLANET → ?</div>
+    <div id="feedback" class="feedback feedback-ready"></div>
+    <div class="play-buttons">
+      <button id="btn-hint" class="btn btn-hint" type="button">HINT −25 (H)</button>
+      <button id="btn-next" class="btn btn-next hidden" type="button">NEXT ROUND →</button>
+    </div>
+    <div id="vanished-tray" class="vanished-tray"></div>
+  </section>
+
+  <!-- END -->
+  <section id="screen-end" class="screen">
+    <h1 class="end-heading">TIME TO TAKE A BOW!</h1>
+    <div class="end-score-wrap"><span class="end-score-label">FINAL SCORE</span><span id="end-score" class="end-score">0</span></div>
+    <div id="end-title" class="end-title">Master Vanisher</div>
+    <div id="end-stats" class="end-stats"></div>
+    <div class="menu-buttons">
+      <button id="btn-again" class="btn btn-big" type="button">↻ PLAY AGAIN</button>
+      <button id="btn-end-menu" class="btn btn-big btn-alt" type="button">MENU</button>
+    </div>
+  </section>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
